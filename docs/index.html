@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Codex Meter · Weekly Codex usage in your Mac menu bar</title>
+  <meta name="description" content="A free, native macOS menu-bar app for your weekly Codex allowance, reset countdown, and banked resets. Install with Homebrew or download for Mac.">
+  <link rel="canonical" href="https://ensomniac.github.io/codex-meter/">
+  <link rel="icon" href="icon.png">
+  <meta property="og:title" content="Codex Meter for Mac">
+  <meta property="og:description" content="Your weekly Codex allowance, at a glance.">
+  <meta property="og:image" content="https://ensomniac.github.io/codex-meter/menu-bar.png">
+  <style>
+    :root {color-scheme:light dark; --bg:#f7f9f7; --fg:#152824; --muted:#4c625b; --line:#cdd8d2; --surface:#fff; --accent:#165b47}
+    * {box-sizing:border-box}
+    body {margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main {max-width:730px; margin:auto; padding:clamp(32px,7vh,82px) 24px 28px}
+    header, footer, .actions {display:flex; align-items:center; justify-content:space-between; gap:1rem}
+    header img {width:52px; height:52px} a {color:var(--accent); text-underline-offset:3px}
+    header a, footer {font-size:.87rem}
+    h1 {font-size:clamp(46px,8vw,76px); line-height:1.02; letter-spacing:-.055em; margin:32px 0 10px}
+    .lead {font-size:clamp(19px,3.7vw,27px); line-height:1.35; letter-spacing:-.025em; margin:0; max-width:540px}
+    figure {margin:25px 0} figure img {display:block; width:201px; height:auto}
+    figcaption {margin-top:8px; color:var(--muted); font-size:.86rem}
+    section {border-top:1px solid var(--line); padding:20px 0 0; margin-top:23px}
+    h2 {font-size:1.18rem; margin:0 0 8px; letter-spacing:-.025em}
+    p {margin:.5rem 0} .small {font-size:.9rem; color:var(--muted)}
+    .command {display:flex; align-items:center; gap:12px; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+    code {flex:1; font:13px/1.55 ui-monospace,Menlo,monospace; overflow-wrap:anywhere}
+    button,.download {font:inherit; font-size:.89rem; font-weight:600; border-radius:7px; cursor:pointer}
+    button {color:var(--accent); background:var(--bg); border:1px solid var(--line); padding:6px 10px}
+    .download {display:inline-block; text-decoration:none; color:#fff; background:#18583f; padding:8px 16px}
+    footer {border-top:1px solid var(--line); margin-top:24px; padding-top:14px; color:var(--muted)}
+    @media (prefers-color-scheme:dark) {:root {--bg:#141c1a; --fg:#eef4f0; --muted:#b2c5bb; --line:#3b4b43; --surface:#1d2923; --accent:#a4e4c9}}
+  </style>
+</head>
+<body><main>
+  <header><img src="icon.png" alt=""><a href="https://github.com/ensomniac/codex-meter">View on GitHub</a></header>
+  <h1>Codex Meter</h1>
+  <p class="lead">Your weekly Codex allowance, right in your Mac menu bar.</p>
+  <figure><img src="menu-bar.png" width="201" height="54" alt="Sample meter with three days left, 72% remaining, and two banked resets."><figcaption>Reset countdown · Allowance remaining · Banked resets</figcaption></figure>
+  <p class="small">For macOS 13 and later on Apple silicon and Intel. Sign in to a current <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or supported desktop app with a weekly limit.</p>
+  <section><h2>Install with Homebrew</h2>
+    <div class="command"><code id="command">brew install ensomniac/tap/codex-meter &amp;&amp; brew services start codex-meter</code><button id="copy" type="button" hidden aria-live="polite">Copy</button></div>
+    <p class="small">Builds locally, starts immediately, and launches at login.</p>
+  </section>
+  <section><h2>Install from a disk image</h2>
+    <p><a class="download" href="https://github.com/ensomniac/codex-meter/releases/latest/download/Codex-Meter.dmg">Download for Mac</a></p>
+    <p class="small">Drag Codex Meter into Applications, then open it. The download is ad-hoc signed and has no Apple notarization. <a href="https://support.apple.com/en-us/102445">First-open help</a></p>
+  </section>
+  <footer><span>By <a href="https://github.com/ensomniac">Ryan Martin</a></span><a href="https://github.com/ensomniac/codex-meter/releases">Releases &amp; checksums</a></footer>
+</main>
+<script>
+  const copy = document.getElementById("copy");
+  if (navigator.clipboard) copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("command").textContent);
+      copy.textContent = "Copied";
+    } catch { copy.textContent = "Select to copy"; }
+    setTimeout(() => { copy.textContent = "Copy"; }, 2200);
+  });
+</script>
+</body></html>

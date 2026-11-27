@@ -1,0 +1,20 @@
+name: Check macOS build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check quota and reset handling
+        run: |
+          swiftc QuotaReader.swift Tests/ResetDisplayTests.swift -o "$RUNNER_TEMP/meter-tests"
+          "$RUNNER_TEMP/meter-tests"
+      - name: Build and inspect both architectures
+        run: |
+          ./scripts/build.sh "$RUNNER_TEMP/Codex Meter.app" universal
+          app="$RUNNER_TEMP/Codex Meter.app"
+          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/CodexMeter"
+          codesign --verify --strict "$app"
+          test "$("$app/Contents/MacOS/CodexMeter" --version)" = "$(plutil -extract CFBundleShortVersionString raw Info.plist)"
