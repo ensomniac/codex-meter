@@ -15,6 +15,6 @@ jobs:
         run: |
           ./scripts/build.sh "$RUNNER_TEMP/Codex Meter.app" universal
           app="$RUNNER_TEMP/Codex Meter.app"
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/CodexMeter"
+          lipo "$app/Contents/MacOS/CodexMeter" -verify_arch arm64 x86_64
           codesign --verify --strict "$app"
           test "$("$app/Contents/MacOS/CodexMeter" --version)" = "$(plutil -extract CFBundleShortVersionString raw Info.plist)"
